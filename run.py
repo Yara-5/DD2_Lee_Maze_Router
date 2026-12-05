@@ -11,7 +11,8 @@ import sys
 from dataclasses import dataclass, field
 
 from classes import Block, Net, Problem, RoutingResult
-from route import route_problem
+from route import route_problem, check_solution
+from draw import draw_routing_svg
 
 def parse_problem(path: str) -> Problem:
     p = Problem()
@@ -49,9 +50,6 @@ def parse_problem(path: str) -> Problem:
     return p
 
 
-def draw(p: Problem, results, out_image=None):
-    pass
-
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="run.py", description="Lee maze router")
     sub = ap.add_subparsers(dest="command", required=True)
@@ -66,7 +64,6 @@ def main(argv=None):
     d.add_argument("-o", "--output", help="save image to this path instead of showing it")
 
     args = ap.parse_args(argv)
-
     try:
         problem = parse_problem(args.file)
         if args.command == "route":
@@ -77,8 +74,25 @@ def main(argv=None):
             else:
                 result.write(sys.stdout)
             #print(f"Routed {len(result.nets)}/{len(problem.nets)} nets", file=sys.stderr)
+            #print(check_solution(problem, result))
         else:
-            draw(problem, RoutingResult.read(args.routes), args.output)
+            routing = RoutingResult.read(args.routes)
+            svg = draw_routing_svg(problem, routing)
+
+            if args.output:
+                with open(args.output, "w", encoding="utf-8") as f:
+                    f.write(svg)
+            elif sys.stdout.isatty():
+                import os
+                import tempfile
+                import webbrowser
+                with tempfile.NamedTemporaryFile(
+                    mode="w", suffix=".svg", encoding="utf-8", delete=False) as f:
+                    f.write(svg)
+                    temp_path = f.name
+                webbrowser.open("file://" + os.path.abspath(temp_path))
+            else:
+                print(svg)
     except (OSError, ValueError) as e:
         sys.exit(f"Error: {e}")
 

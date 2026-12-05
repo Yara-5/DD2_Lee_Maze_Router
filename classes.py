@@ -87,7 +87,7 @@ class RoutingResult:
                 for x, y, l in br:
                     out.write(f"{x} {y} {l + LAYER_BASE}\n")
             out.write("END\n")
-        out.write(f"WL {self.wirelength} VIAS {self.vias}\n")
+            out.write(f"WL {net.wirelength} VIAS {net.vias}\n")
 
     @classmethod
     def read(cls, path: str) -> "RoutingResult":
