@@ -15,7 +15,7 @@ from collections import deque
 BLOCK = -1
 INT_MAX = 1 << 60
 LAYERS = 3
-PEN = 50          # extra cost for taking over another net's cell / breaking via spacing
+PEN = 30          # extra cost for taking over another net's cell / breaking via spacing
 MAX_RIPS = 200    # total rip-ups allowed before giving up
 HIST_STEP = 1     # cost added to a cell each time a rip-up happens on it
 

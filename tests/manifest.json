@@ -39,9 +39,36 @@
     "expected": "expected/bus.json"
    },
    {
+    "id": "wall",
+    "input": "hidden/wall.txt",
+    "hidden": true,
+    "check": "route_bound",
+    "expected": "expected/wall.json"
+   },
+   {
+    "id": "dense",
+    "input": "hidden/dense.txt",
+    "hidden": true,
+    "check": "route_bound",
+    "expected": "expected/dense.json"
+   },
+   {
+    "id": "channel",
+    "input": "hidden/channel.txt",
+    "hidden": true,
+    "check": "route_bound",
+    "expected": "expected/channel.json"
+   },
+   {
     "id": "multi_draw",
     "input": "visible/multi.txt",
     "hidden": false,
+    "check": "draw"
+   },
+   {
+    "id": "wall_draw",
+    "input": "hidden/wall.txt",
+    "hidden": true,
     "check": "draw"
    }
   ]

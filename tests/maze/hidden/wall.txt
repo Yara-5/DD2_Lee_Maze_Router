@@ -1,0 +1,13 @@
+# Hidden: seven nets with 2, 3 and 4 pins; N1's straight M1 path is cut by a block;
+# strict file order fails; DR3 binds.
+.grid 12 9
+.via_cost 2
+.block 1 6 1 6 7
+.block 3 5 3 7 5
+.net N1 1 4 10 4
+.net N2 1 8 3 1
+.net N3 10 8 3 8 11 1
+.net N4 9 6 3 6 2 0
+.net N5 8 3 8 7 0 5 5 2
+.net N6 1 3 11 2
+.net N7 3 4 1 0
