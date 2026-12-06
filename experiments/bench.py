@@ -4,7 +4,7 @@
     python experiments/bench.py --suite families --seeds 20
     python experiments/bench.py --suite scale --seeds 5 [--sizes 16x12 24x18 32x24] [--tag run2]
 
-records: complete (all nets routed, no DR1-DR3 violation), total cost (WL + via_cost x vias),
+Per run it records: complete (all nets routed, no DR1-DR3 violation), total cost (WL + via_cost x vias),
 time, and the cells expanded by the searches. Results go to experiments/results/<suite>.csv and a summary
 table is printed. 'cost ratio' is cost / the cheapest complete result any method got on the same case.
 """
@@ -19,18 +19,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import gen_cases
-import route
+import route as router
 import run
 import variants as V
 
 # name -> function(problem) -> (RoutingResult, extra stats)
 METHODS = {
-    "lee_ripup":      lambda p: (route.route_problem(p), {}),
-    "lee_no_ripup":   lambda p: (route.route_problem(p, max_rips=0), {}),
-    "shortest_first": lambda p: (route.route_problem(V.reordered(p, "short")), {}),
-    "longest_first":  lambda p: (route.route_problem(V.reordered(p, "long")), {}),
-    "mst_pins":       lambda p: (route.route_problem(V.reordered(p, "file", "mst")), {}),
-    "short_mst":      lambda p: (route.route_problem(V.reordered(p, "short", "mst")), {}),
+    "lee_ripup":      lambda p: (router.route_problem(p), {}),
+    "lee_no_ripup":   lambda p: (router.route_problem(p, max_rips=0), {}),
+    "shortest_first": lambda p: (router.route_problem(V.reordered(p, "short")), {}),
+    "longest_first":  lambda p: (router.route_problem(V.reordered(p, "long")), {}),
+    "mst_pins":       lambda p: (router.route_problem(V.reordered(p, "file", "mst")), {}),
+    "short_mst":      lambda p: (router.route_problem(V.reordered(p, "short", "mst")), {}),
     "dijkstra_early": lambda p: (V.route_with(V.DijkstraRouter, p), {}),
     "astar":          lambda p: (V.route_with(V.AStarRouter, p), {}),
     "pathfinder":     lambda p: V.route_pathfinder(p, time_limit=15),
@@ -53,7 +53,7 @@ def measure(name, p):
     expanded = st["expanded"] if st else None
     searches = st["searches"] if st else None
     rips = st["rips"] if st and name != "pathfinder" else None
-    errs, cost = route.check_solution(p, res)
+    errs, cost = router.check_solution(p, res)
     violations = [e for e in errs if "not routed" not in e]
     return dict(complete=not res.failed and not violations, cost=cost, time=dt, expanded=expanded,
                 searches=searches, rips=rips,
@@ -79,7 +79,7 @@ def problems(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--suite", choices=["public", "families", "scale"], required=True)
-    ap.add_argument("--cases", nargs="*", default=[], help="public suite: the input files")
+    ap.add_argument("--cases", nargs="*", default=["tests/maze/visible/multi.txt", "tests/maze/visible/bus.txt"], help="public suite: the input files")
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--sizes", nargs="*", default=["16x12", "24x18", "32x24"], help="scale suite: grid sizes WxH")
     ap.add_argument("--tag", default="", help="suffix for the output csv name")

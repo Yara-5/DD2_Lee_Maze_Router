@@ -8,7 +8,7 @@
    congestion          share cells at first; shared cells and DR3-conflicting vias get more
                        expensive every iteration, until no sharing is left.
 
-Everything reuses the project's router.py (the baseline) without changing it.
+Everything reuses the project's route.py (the baseline) without changing it.
 """
 import copy
 import heapq
@@ -19,9 +19,9 @@ from collections import deque
 from contextlib import contextmanager
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import router
-from router import BLOCK, INT_MAX, LAYERS, MAX_RIPS, ORDER, _Router
-from routes import RoutedNet, RoutingResult
+import route as router
+from route import BLOCK, INT_MAX, LAYERS, MAX_RIPS, ORDER, _Router
+from classes import RoutedNet, RoutingResult
 
 STATS = {"expanded": 0, "searches": 0, "rips": 0}   # work counters (reset by the caller)
 

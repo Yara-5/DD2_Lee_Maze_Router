@@ -51,6 +51,8 @@
    - `experiments/bench.py`: runs methods on the same inputs, checks DR1-DR3, writes csv files
    - `experiments/plot.py`: figures from the csv files
    - `experiments/README.md`
+
+3. **experiments/report** Some python scripts for extracting the required reports for the slides
 4. **Debugging a result.** A* seemed to expand more cells than the full fill. Claude counted searches
    and rip-ups and showed the cause: A* picks different equal-cost branches, which changes how often nets
    are ripped up, so I now report cells expanded per search.
